@@ -1,0 +1,73 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build: all",
+            "dependsOn": [
+                "api: build",
+                "desktop: build"
+            ],
+            "dependsOrder": "sequence",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "api: build",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "${workspaceFolder}/WebChangeWatcher.Api/WebChangeWatcher.Api.csproj"
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "web: dev server",
+            "type": "shell",
+            "command": "npm run dev",
+            "options": {
+                "cwd": "${workspaceFolder}/WebChangeWatcher.Web"
+            },
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "vite",
+                "pattern": {
+                    "regexp": "^([^\\s].*)\\((\\d+)\\):\\s+(error .*)$",
+                    "file": 1,
+                    "line": 2,
+                    "message": 3
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "VITE",
+                    "endsPattern": "Local:"
+                }
+            }
+        },
+        {
+            "label": "web: build",
+            "type": "shell",
+            "command": "npm run build",
+            "options": {
+                "cwd": "${workspaceFolder}/WebChangeWatcher.Web"
+            },
+            "problemMatcher": "$tsc"
+        },
+        {
+            "label": "desktop: build",
+            "dependsOn": "web: build",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "${workspaceFolder}/WebChangeWatcher.Desktop/WebChangeWatcher.Desktop.csproj",
+                "-f",
+                "net10.0-windows10.0.19041.0"
+            ],
+            "problemMatcher": "$msCompile"
+        },
+    ]
+}

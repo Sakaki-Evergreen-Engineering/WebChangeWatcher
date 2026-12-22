@@ -1,0 +1,63 @@
+
+
+
+Install Node
+Install npm
+Install dotnet
+
+
+Install MAUI:
+dotnet workload install maui
+
+
+
+
+Create Desktop csproj
+dotnet new maui -n WebChangeWatcher.Desktop
+
+
+Create Core class library
+dotnet new classlib -n WebChangeWatcher.Core
+
+Create Web project
+npm create vite@latest WebChangeWatcher.Web --template react-ts
+Package name:
+│  webchangewatcher-web
+Select a framework:
+│  React
+Select a variant:
+│  TypeScript + React Compiler
+Which linter to use?
+│  Oxlint
+Add Vite DevTools?
+│  Yes
+Install with npm and start now?
+│  Yes
+
+
+
+Clean up repos,
+remove bottom level .gitignores
+change directory for src in webapp to follow fsd.
+
+Moved files in the src/app folder and modified how
+to launch those files.
+
+
+
+
+Create the API web server for ASP, going to have to maintain the different routes
+dotnet new web -n WebChangeWatcher.Api -f net10.0
+
+
+
+
+
+
+For every consumption of logic that is needed within the Core,
+you will need to build a Bridge in the Desktop and you need to build an Endpoint for the WebApp
+
+
+
+
+

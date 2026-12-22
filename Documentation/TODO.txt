@@ -1,0 +1,23 @@
+
+
+
+
+Implement multiple watches,
+and allow people to show off their watches to others, and perhaps give a hyperlink to someone else showing that the website is currently watching it.
+In the desktop version, perhaps only contain this to hteir own without the hotlinking.
+However I really feel both versions should have as much parity as possible, maybe there can be a way to do this without causing too much branching.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

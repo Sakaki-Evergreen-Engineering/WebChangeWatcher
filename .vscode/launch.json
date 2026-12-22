@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "Browser Debug - Web Change Watcher",
+      "configurations": ["API Debug - Web Change Watcher", "Web Debug - Web Change Watcher"],
+      "stopAll": true
+    }
+  ],
+  "configurations": [
+    {
+      "name": "API Debug - Web Change Watcher",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "api: build",
+      "program": "${workspaceFolder}/WebChangeWatcher.Api/bin/Debug/net10.0/WebChangeWatcher.Api.dll",
+      "args": ["--urls", "http://localhost:5180"],
+      "cwd": "${workspaceFolder}/WebChangeWatcher.Api",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+      },
+      "presentation": { "hidden": true },
+    },
+    {
+      "name": "Web Debug - Web Change Watcher",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/WebChangeWatcher.Web/src/app",
+      "preLaunchTask": "web: dev server",
+      "presentation": { "hidden": true },
+    },
+    {
+      "name": "Desktop Debug - Web Change Watcher",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "desktop: build",
+      "program": "${workspaceFolder}/WebChangeWatcher.Desktop/bin/Debug/net10.0-windows10.0.19041.0/win-x64/WebChangeWatcher.Desktop.exe",
+      "cwd": "${workspaceFolder}/WebChangeWatcher.Desktop"
+    }
+  ],
+  
+}
